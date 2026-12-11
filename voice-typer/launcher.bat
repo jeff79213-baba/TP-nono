@@ -1,3 +1,8 @@
 @echo off
 cd /d "%~dp0"
-start "" "C:\Users\TW-10\AppData\Local\Programs\Python\Python312\pythonw.exe" -m src.main
+set "PYW=%LOCALAPPDATA%\Programs\Python\Python312\pythonw.exe"
+if exist "%PYW%" (
+    start "" "%PYW%" -m src.main
+) else (
+    start "" pyw -3.12 -m src.main
+)
